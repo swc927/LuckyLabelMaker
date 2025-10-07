@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucky Label Maker SWC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <!-- External libs for PDF export -->
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Lucky Label Maker SWC</h1>
+      <p>Create crisp circular lucky draw labels and export to PDF</p>
+    </header>
+
+    <main class="layout">
+      <section class="controls">
+        <div class="card">
+          <h2>Event details</h2>
+          <label>Event name</label>
+          <input id="eventName" placeholder="6th Singapore Pools x Metta Charity Run 2025" value="6th Singapore Pools x Metta Charity Run 2025">
+          
+          <div class="grid two">
+            <div>
+              <label>Date</label>
+              <input id="eventDate" placeholder="18 October 2025" value="18 October 2025">
+            </div>
+            <div>
+              <label>Venue</label>
+              <input id="eventVenue" placeholder="Ficus Green, Bishan Ang Mo Kio Park" value="Ficus Green, Bishan Ang Mo Kio Park">
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Total labels</label>
+              <input id="totalLabels" type="number" min="1" max="9999" value="100">
+            </div>
+            <div>
+              <label>Start number</label>
+              <input id="startNumber" type="number" min="1" max="9999" value="1">
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Theme colour</label>
+              <input id="themeColor" type="color" value="#7c3aed">
+            </div>
+            <div class="row">
+              <button id="randomise">Randomise gradient</button>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Label size</label>
+              <select id="labelSize">
+                <option value="auto" selected>Auto fit 4 by 3 on A4</option>
+                <option value="58">58 millimetre</option>
+                <option value="60">60 millimetre</option>
+                <option value="62">62 millimetre</option>
+              </select>
+            </div>
+            <div>
+              <label>PDF quality</label>
+              <select id="dpi">
+                <option value="240">Standard 240 DPI</option>
+                <option value="300" selected>High 300 DPI</option>
+              </select>
+            </div>
+          </div>
+
+          
+          <div class="card">
+            <h2>Typography</h2>
+            <div class="grid two">
+              <div>
+                <label>Title size percent</label>
+                <input id="titleSizePct" type="range" min="50" max="150" value="100">
+                <div class="muted small"><span id="titleSizePctVal">100</span>%</div>
+              </div>
+              <div>
+                <label>Title word gap degrees</label>
+                <input id="titleGapDeg" type="range" min="0" max="20" step="0.5" value="6">
+                <div class="muted small"><span id="titleGapDegVal">6</span> deg</div>
+              </div>
+            </div>
+            <div class="grid two">
+              <div>
+                <label>Inner text size percent</label>
+                <input id="innerTextPct" type="range" min="70" max="140" value="100">
+                <div class="muted small">Date and venue <span id="innerTextPctVal">100</span>%</div>
+              </div>
+              <div>
+                <label>Number size percent</label>
+                <input id="numberSizePct" type="range" min="80" max="140" value="100">
+                <div class="muted small">Main number <span id="numberSizePctVal">100</span>%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="previewOne">Preview label</button>
+            <button id="makePdf" class="primary">Generate PDF</button>
+          </div>
+        </div>
+        
+        <div class="card note">
+          <p>
+            Tips: the event name is placed along a 300 degree arc with a gap at the top. 
+            A leading and trailing space is added automatically to keep a clean opening. 
+            Text inside the circle will auto scale to avoid overlap.
+          </p>
+        </div>
+      </section>
+
+      <section class="preview">
+        <div class="canvas-wrap">
+          <canvas id="previewCanvas" width="800" height="800"></canvas>
+        </div>
+        <div class="legend">
+          <div class="swatch" id="swatchA"></div>
+          <div class="swatch" id="swatchB"></div>
+          <div class="swatch" id="swatchC"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built with care for real world events. #MettaWelfareAssociation</p>
+    </footer>
+  </div>
+</body>
+</html>
