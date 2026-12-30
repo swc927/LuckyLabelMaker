@@ -299,6 +299,7 @@ function computeGrid(labelD) {
 }
 
 function generatePDF() {
+  if (!$("#totalLabels").reportValidity() || !$("#startNumber").reportValidity()) return;
   const title = ($("#eventName").value || "").trim();
   const date = ($("#eventDate").value || "").trim();
   const venue = ($("#eventVenue").value || "").trim();
@@ -471,3 +472,18 @@ function bind() {
 }
 
 document.addEventListener("DOMContentLoaded", bind);
+
+;(() => {
+  const total = document.getElementById('totalLabels');
+  const start = document.getElementById('startNumber');
+  const range = document.createElement('output');
+  total.required = start.required = true;
+  start.after(range);
+  const update = () => {
+    range.textContent = total.validity.valid && start.validity.valid
+      ? 'Serials ' + start.value + ' – ' + (+start.value + +total.value - 1)
+      : 'Enter whole numbers from 1 to 9999';
+  };
+  [start, total].forEach(input => input.addEventListener('input', update));
+  update();
+})();

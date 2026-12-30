@@ -19,3 +19,7 @@ Open `index.html` in a modern browser with internet access. Adjust inputs, previ
 
 ## Notes
 - For best results use the default High 300 DPI setting. If your PDF gets very large reduce to 240 DPI.
+
+## Tool update
+
+Show the full serial number range before export and validate the count and starting number.
